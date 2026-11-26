@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Reserva · Licores a domicilio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07070a; --bg2:#0c0c11; --ink:#f4f1ea; --mute:#9a958c;
+  --gold:#c9a24d; --gold-soft:rgba(201,162,77,.18); --line:rgba(201,162,77,.14);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',-apple-system,system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:110px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 600px at 50% -10%,rgba(201,162,77,.10),transparent 70%),
+             radial-gradient(700px 500px at 100% 100%,rgba(201,162,77,.05),transparent 70%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.30;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:400}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:99;background:rgba(5,5,8,.96);backdrop-filter:blur(14px);
+  display:grid;place-items:center;padding:28px;text-align:center}
+#gate .box{max-width:400px}
+#gate h2{font-family:var(--serif);font-size:clamp(34px,8vw,50px);font-weight:400;margin:16px 0 10px;letter-spacing:.01em}
+#gate p{color:var(--mute);font-size:13.5px;line-height:1.75;margin-bottom:26px}
+.gbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* header */
+header{position:relative;z-index:3;padding:26px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--serif);font-size:19px;letter-spacing:.3em;text-transform:uppercase}
+.logo span{color:var(--gold)}
+header .zona{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* hero */
+.hero{position:relative;z-index:2;text-align:center;padding:72px 24px 86px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(50px,13vw,124px);line-height:.92;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;background:linear-gradient(100deg,#f6e7c0,var(--gold) 45%,#8f6f2c 75%,#f6e7c0);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:220% 100%;animation:sheen 9s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero p{max-width:470px;margin:26px auto 0;color:var(--mute);font-size:14.5px;line-height:1.85}
+.rule{width:1px;height:62px;margin:40px auto 0;background:linear-gradient(var(--gold),transparent)}
+
+/* catalog */
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:18px;
+  border-bottom:1px solid var(--line);margin-bottom:38px;flex-wrap:wrap}
+.shead h2{font-family:var(--serif);font-size:clamp(27px,5vw,38px);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:18px}
+.card{position:relative;border:1px solid rgba(255,255,255,.055);border-radius:20px;overflow:hidden;
+  background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  padding:24px 20px 20px;opacity:0;transform:translateY(26px);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:var(--gold-soft);box-shadow:0 22px 60px -28px rgba(201,162,77,.42)}
+.card.on{border-color:rgba(201,162,77,.46);box-shadow:0 22px 60px -28px rgba(201,162,77,.5)}
+.media{position:relative;height:250px;display:grid;place-items:center;margin-bottom:18px}
+.media::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,77,.22),transparent 68%);filter:blur(12px);z-index:0}
+.media svg,.media img{position:relative;z-index:1;height:250px;width:auto;max-width:100%;object-fit:contain;
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.6));transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media svg,.card:hover .media img{transform:translateY(-7px) scale(1.035)}
+.cat{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.name{font-family:var(--serif);font-size:21px;line-height:1.2;font-weight:400}
+.var{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--mute);margin-top:2px}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;
+  padding-top:15px;border-top:1px solid rgba(255,255,255,.06)}
+.price{font-size:14px;letter-spacing:.04em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.price.ask{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--ink);font-size:15px;cursor:pointer;transition:.25s;display:grid;place-items:center;font-family:var(--sans)}
+.step button:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,162,77,.08)}
+.step .q{min-width:22px;text-align:center;font-size:13.5px;font-variant-numeric:tabular-nums}
+.step .minus{display:none}
+.card.on .step .minus{display:grid}
+
+/* delivery */
+#entrega{margin-top:92px}
+.panel{border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,38px);
+  background:linear-gradient(170deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+label{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin:0 0 9px}
+.fields{display:grid;gap:20px}
+input,textarea{width:100%;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:14px 16px;color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:300;
+  transition:border-color .3s,background .3s;outline:none}
+input:focus,textarea:focus{border-color:var(--gold);background:rgba(0,0,0,.5)}
+textarea{resize:vertical;min-height:78px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 200px}
+.btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:100px;
+  padding:13px 24px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;transition:.3s;white-space:nowrap}
+.btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,162,77,.08)}
+.btn.solid{background:linear-gradient(100deg,#d9b461,var(--gold));color:#120d02;border-color:transparent;font-weight:500}
+.btn.solid:hover{filter:brightness(1.1);color:#120d02}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:11.5px;color:var(--mute);line-height:1.7;margin-top:9px}
+.mapbox{margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  height:0;opacity:0;transition:height .5s,opacity .5s}
+.mapbox.show{height:260px;opacity:1}
+.mapbox iframe{width:100%;height:260px;border:0;filter:grayscale(.3) contrast(1.05)}
+.msg{font-size:12px;color:var(--gold);margin-top:12px;min-height:16px;line-height:1.6}
+
+/* bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(130%);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.bar.up{transform:none}
+.bar-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;
+  justify-content:space-between;background:rgba(10,10,14,.82);backdrop-filter:blur(20px) saturate(1.3);
+  border-top:1px solid var(--line)}
+.bar .sum{font-size:12.5px;color:var(--mute);line-height:1.5}
+.bar .sum b{color:var(--ink);font-weight:400;font-size:15px}
+footer{margin-top:88px;padding:40px 0 30px;border-top:1px solid rgba(255,255,255,.06);
+  text-align:center;color:var(--mute);font-size:11px;letter-spacing:.14em;line-height:2.2}
+@media(max-width:560px){
+  .media{height:200px}.media svg,.media img{height:200px}.hero{padding:48px 18px 62px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .card{padding:18px 14px 14px;border-radius:16px}
+  .name{font-size:17px}.var{font-size:13px}
+  .foot{gap:6px;flex-wrap:nowrap}
+  .price{font-size:13px;white-space:nowrap}
+  .price.ask{font-size:9px;letter-spacing:.1em;white-space:nowrap}
+  .step button{width:26px;height:26px;font-size:14px}.step .q{min-width:18px;font-size:12.5px}
+  .bar-in{flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+  .bar .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div id="gate"><div class="box">
+  <div class="eyebrow">Verificación</div>
+  <h2>¿Tienes 18 años<br>o más?</h2>
+  <p>La venta de bebidas alcohólicas está prohibida a menores de edad. Al continuar confirmas ser mayor de 18 años.</p>
+  <div class="gbtns">
+    <button class="btn solid" id="gYes">Sí, continuar</button>
+    <button class="btn" id="gNo">No</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <header>
+    <div class="logo" id="brand">La <span>Reserva</span></div>
+    <div class="zona" id="zonaTop"></div>
+  </header>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">Entrega a domicilio</div>
+  <h1>Tequila, ron<br>y <em>whisky</em></h1>
+  <p>Selección de botellas listas para entregar. Elige, marca tu ubicación exacta y tu pedido llega armado por WhatsApp.</p>
+  <div class="rule"></div>
+</section>
+
+<div class="wrap">
+  <section id="catalogo">
+    <div class="shead">
+      <h2>Catálogo</h2>
+      <div class="eyebrow">Botella cerrada · 750 ml</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="entrega">
+    <div class="shead">
+      <h2>Dirección de entrega</h2>
+      <div class="eyebrow">Paso 2</div>
+    </div>
+    <div class="panel">
+      <div class="fields">
+        <div>
+          <label for="nombre">Nombre de quien recibe</label>
+          <input id="nombre" type="text" placeholder="Tu nombre" autocomplete="name">
+        </div>
+        <div>
+          <label for="dir">Dirección completa</label>
+          <div class="row">
+            <input id="dir" type="text" placeholder="Calle, número, colonia, código postal" autocomplete="street-address">
+            <button class="btn" id="bSearch">Ver en Maps</button>
+          </div>
+          <div class="hint">Escribe tu dirección y confírmala en el mapa, o usa los botones de abajo para que la ubicación sea exacta.</div>
+        </div>
+        <div class="row">
+          <button class="btn" id="bGeo">Usar mi ubicación actual</button>
+          <input id="pin" type="url" placeholder="O pega aquí tu link de Google Maps">
+        </div>
+        <div>
+          <label for="notas">Referencias / indicaciones</label>
+          <textarea id="notas" placeholder="Depto, portón, color de casa, entre qué calles, horario para entregar…"></textarea>
+        </div>
+      </div>
+      <div class="mapbox" id="mapbox"></div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div id="zonaFoot"></div>
+  <div>Venta exclusiva para mayores de 18 años · Evita el exceso</div>
+</footer>
+
+<div class="bar" id="bar"><div class="bar-in">
+  <div class="sum" id="sum"></div>
+  <button class="btn solid" id="send">Pedir por WhatsApp</button>
+</div></div>
+
+<script>
+/* ═══════════ EDITA AQUÍ ═══════════ */
+const WHATSAPP = "52XXXXXXXXXX";          // tu número: 52 + 10 dígitos, sin espacios
+const MARCA     = ["La","Reserva"];       // nombre de la tienda
+const ZONA      = "Guadalajara · Zapopan";
+const ENVIO     = 0;                      // costo de envío; 0 = a convenir
+
+// precio: 0 = muestra "Precio a consultar".
+// foto: dejalo en "" y el sitio busca solo  img/<nombre-variante>.webp;
+//       busca img/<nombre-variante>.webp, y si no .jpg o .png. O pon aqui la URL directa.
+const PRODUCTOS = [
+  {nombre:"Maestro Dobel",  variante:"Cristalino",      cat:"Tequila", precio:0, tipo:"cristalino", foto:""},
+  {nombre:"Maestro Dobel",  variante:"Blanco",          cat:"Tequila", precio:0, tipo:"blanco",     foto:""},
+  {nombre:"1800",           variante:"Cristalino",      cat:"Tequila", precio:0, tipo:"cristalino", foto:""},
+  {nombre:"1800",           variante:"Blanco",          cat:"Tequila", precio:0, tipo:"blanco",     foto:""},
+  {nombre:"Don Julio",      variante:"Cristalino",      cat:"Tequila", precio:0, tipo:"cristalino", foto:""},
+  {nombre:"Don Julio",      variante:"Blanco",          cat:"Tequila", precio:0, tipo:"blanco",     foto:""},
+  {nombre:"Bacardí",        variante:"Carta Blanca",    cat:"Ron",     precio:0, tipo:"ron",        foto:""},
+  {nombre:"Johnnie Walker", variante:"Etiqueta Negra",  cat:"Whisky",  precio:0, tipo:"whisky",     foto:""},
+  {nombre:"Johnnie Walker", variante:"Etiqueta Roja",   cat:"Whisky",  precio:0, tipo:"whisky",     foto:""}
+];
+/* ═════════ FIN DE LA EDICIÓN ═════════ */
+
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toLocaleString("es-MX");
+$("#brand").innerHTML = MARCA[0] + " <span>" + MARCA[1] + "</span>";
+$("#zonaTop").textContent = ZONA;
+$("#zonaFoot").textContent = "Entregas en " + ZONA;
+
+const LIQUIDO = {
+  cristalino:["#e8f6ff","#a8cde6"], blanco:["#f7f8f2","#ccd1c2"],
+  ron:["#f2c482","#a9642a"],         whisky:["#eab65d","#8a4a17"]
+};
+
+/* silueta genérica por categoría, sin logos ni etiquetas de marca */
+const FORMAS = {
+  Tequila:{d:"M70 34 L70 120 C70 134 42 146 42 182 L42 300 Q42 316 56 316 L104 316 Q118 316 118 300 L118 182 C118 146 90 134 90 120 L90 34 Z",
+           cap:[70,8,20,28],  lab:[46,208,68,62], liq:158},
+  Ron:{    d:"M68 42 L68 104 C68 120 32 134 32 186 C32 212 32 270 36 296 Q38 316 56 316 L104 316 Q122 316 124 296 C128 270 128 212 128 186 C128 134 92 120 92 104 L92 42 Z",
+           cap:[66,14,28,30], lab:[42,206,76,66], liq:150},
+  Whisky:{ d:"M66 36 L66 106 C66 112 58 114 48 119 Q30 127 30 148 L30 300 Q30 316 44 316 L116 316 Q130 316 130 300 L130 148 Q130 127 112 119 C102 114 94 112 94 106 L94 36 Z",
+           cap:[62,10,36,28], lab:[40,204,80,68], liq:146}
+};
+
+const botella = (p, i) => {
+  const [a,b] = LIQUIDO[p.tipo] || LIQUIDO.blanco;
+  const f = FORMAS[p.cat] || FORMAS.Tequila;
+  const [kx,ky,kw,kh] = f.cap, [lx,ly,lw,lh] = f.lab;
+  return `<svg viewBox="0 0 160 344" aria-hidden="true">
+    <defs>
+      <linearGradient id="l${i}" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient>
+      <linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="rgba(255,255,255,.26)"/>
+        <stop offset=".3" stop-color="rgba(255,255,255,.04)"/>
+        <stop offset=".75" stop-color="rgba(255,255,255,.02)"/>
+        <stop offset="1" stop-color="rgba(255,255,255,.18)"/></linearGradient>
+      <clipPath id="c${i}"><path d="${f.d}"/></clipPath>
+    </defs>
+    <ellipse cx="80" cy="330" rx="56" ry="7" fill="rgba(0,0,0,.5)"/>
+    <path d="${f.d}" fill="rgba(255,255,255,.05)"/>
+    <g clip-path="url(#c${i})"><rect x="26" y="${f.liq}" width="108" height="180" fill="url(#l${i})" opacity=".92"/></g>
+    <path d="${f.d}" fill="url(#g${i})"/>
+    <path d="${f.d}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+    <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="3" fill="rgba(12,10,6,.42)" stroke="rgba(201,162,77,.3)" stroke-width=".8"/>
+    <line x1="${lx+8}" y1="${ly+18}" x2="${lx+lw-8}" y2="${ly+18}" stroke="rgba(201,162,77,.42)" stroke-width=".8"/>
+    <line x1="${lx+16}" y1="${ly+46}" x2="${lx+lw-16}" y2="${ly+46}" stroke="rgba(201,162,77,.26)" stroke-width=".8"/>
+    <rect x="${kx}" y="${ky}" width="${kw}" height="${kh}" rx="4" fill="#141217" stroke="rgba(201,162,77,.5)" stroke-width="1"/>
+    <rect x="${kx+2}" y="${ky+kh-3}" width="${kw-4}" height="5" fill="rgba(201,162,77,.55)"/>
+    <path d="M54 ${f.liq+6} C48 ${f.liq+56} 48 ${f.liq+112} 54 ${f.liq+152}"
+      stroke="rgba(255,255,255,.3)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+  </svg>`;
+};
+
+/* nombre de archivo esperado para la foto de cada producto */
+const slug = p => (p.nombre + " " + p.variante).toLowerCase().normalize("NFD")
+  .replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+window.BOT = PRODUCTOS.map((p,i) => botella(p,i));
+/* prueba .webp, luego .jpg, luego .png, y si no hay ninguno dibuja la botella */
+window.falla = (el, i) => {
+  const otras = ["jpg", "png"], n = +(el.dataset.n || 0);
+  if (n < otras.length) { el.dataset.n = n + 1; el.src = el.src.replace(/\.[a-z]+$/, "." + otras[n]); return; }
+  el.closest(".media").innerHTML = BOT[i];
+};
+
+/* catálogo */
+const cart = {};
+$("#grid").innerHTML = PRODUCTOS.map((p,i) => `
+  <article class="card" data-i="${i}">
+    <div class="media"><img src="${p.foto || 'img/' + slug(p) + '.webp'}" alt="${p.nombre} ${p.variante}"
+      loading="lazy" onerror="falla(this,${i})"></div>
+    <div class="cat">${p.cat}</div>
+    <div class="name">${p.nombre}</div>
+    <div class="var">${p.variante}</div>
+    <div class="foot">
+      <div class="${p.precio ? "price" : "price ask"}">${p.precio ? money(p.precio) : "A consultar"}</div>
+      <div class="step">
+        <button class="minus" data-d="-1" aria-label="Quitar">−</button>
+        <span class="q" data-q>0</span>
+        <button data-d="1" aria-label="Agregar">+</button>
+      </div>
+    </div>
+  </article>`).join("");
+
+$("#grid").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-d]"); if (!btn) return;
+  const card = btn.closest(".card"), i = card.dataset.i;
+  cart[i] = Math.max(0, (cart[i] || 0) + +btn.dataset.d);
+  card.querySelector("[data-q]").textContent = cart[i];
+  card.classList.toggle("on", cart[i] > 0);
+  render();
+});
+
+function lineas(){
+  return Object.keys(cart).filter(i => cart[i] > 0)
+    .map(i => ({...PRODUCTOS[i], n: cart[i]}));
+}
+function render(){
+  const L = lineas();
+  const piezas = L.reduce((s,p) => s + p.n, 0);
+  const total  = L.reduce((s,p) => s + p.precio * p.n, 0);
+  const falta  = L.some(p => !p.precio);
+  $("#bar").classList.toggle("up", piezas > 0);
+  $("#sum").innerHTML = piezas
+    ? `<b>${piezas}</b> ${piezas === 1 ? "botella" : "botellas"}` +
+      (total ? ` · <b>${money(total + ENVIO)}</b>${ENVIO ? " con envío" : ""}` : "") +
+      (falta ? ` <span style="opacity:.7">(precios por confirmar)</span>` : "")
+    : "";
+}
+
+/* mapa: iframe de Google Maps, sin API key */
+let pinLink = "";
+const show = q => {
+  $("#mapbox").innerHTML = `<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed"></iframe>`;
+  $("#mapbox").classList.add("show");
+};
+const say = t => $("#msg").textContent = t;
+
+$("#bSearch").onclick = () => {
+  const d = $("#dir").value.trim();
+  if (!d) return say("Escribe primero tu dirección.");
+  show(d); pinLink = "https://maps.google.com/?q=" + encodeURIComponent(d);
+  say("Revisa el mapa: si el pin no cae exacto, usa tu ubicación o pega tu link de Maps.");
+};
+
+$("#bGeo").onclick = () => {
+  if (!navigator.geolocation) return say("Tu navegador no comparte ubicación. Pega tu link de Google Maps.");
+  say("Obteniendo ubicación…");
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      const c = p.coords.latitude.toFixed(6) + "," + p.coords.longitude.toFixed(6);
+      show(c); pinLink = "https://maps.google.com/?q=" + c;
+      say("Ubicación marcada con precisión de " + Math.round(p.coords.accuracy) + " m.");
+    },
+    () => say("No se pudo obtener la ubicación. Escribe tu dirección o pega tu link de Google Maps."),
+    {enableHighAccuracy:true, timeout:10000}
+  );
+};
+
+$("#pin").onchange = e => {
+  const v = e.target.value.trim(); if (!v) return;
+  // ponytail: saca lat,lng de los formatos comunes de link; si no, manda el link tal cual
+  const m = v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || v.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
+  pinLink = v;
+  show(m ? m[1] + "," + m[2] : v);
+  say("Ubicación tomada de tu link de Maps.");
+};
+
+/* pedido */
+$("#send").onclick = () => {
+  const L = lineas();
+  if (!L.length) return say("Agrega al menos una botella.");
+  const nombre = $("#nombre").value.trim();
+  const dir    = $("#dir").value.trim();
+  if (!nombre) { $("#nombre").focus(); return say("Falta tu nombre."); }
+  if (!dir && !pinLink) { $("#dir").focus(); return say("Falta la dirección o la ubicación de Maps."); }
+  if (WHATSAPP.includes("X")) return say("Falta configurar el número de WhatsApp en el archivo (const WHATSAPP).");
+
+  const total = L.reduce((s,p) => s + p.precio * p.n, 0);
+  const txt = [
+    "Hola, quiero hacer un pedido:", "",
+    ...L.map(p => `• ${p.n} × ${p.nombre} ${p.variante}` + (p.precio ? ` — ${money(p.precio * p.n)}` : " — (precio a confirmar)")),
+    "",
+    total ? `Total productos: ${money(total)}` : null,
+    ENVIO ? `Envío: ${money(ENVIO)}` : null,
+    total ? `Total: ${money(total + ENVIO)}` : null,
+    total ? "" : null,
+    `Nombre: ${nombre}`,
+    dir ? `Dirección: ${dir}` : null,
+    pinLink ? `Ubicación: ${pinLink}` : null,
+    $("#notas").value.trim() ? `Referencias: ${$("#notas").value.trim()}` : null
+  ].filter(l => l !== null).join("\n");
+
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`, "_blank");
+  say("Abriendo WhatsApp con tu pedido…");
+};
+
+/* gate + reveal */
+try { if (sessionStorage.getItem("ok18")) $("#gate").remove(); } catch(e){}
+$("#gYes").onclick = () => { try{ sessionStorage.setItem("ok18","1"); }catch(e){} $("#gate").remove(); };
+$("#gNo").onclick  = () => { document.body.innerHTML =
+  '<div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px;font-family:Georgia,serif;color:#9a958c;font-size:19px;line-height:1.7">Gracias por tu honestidad.<br>Este sitio es solo para mayores de 18 años.</div>'; };
+
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.12});
+document.querySelectorAll(".card").forEach((c,i) => { c.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(c); });
+</script>
+</body>
+</html>
